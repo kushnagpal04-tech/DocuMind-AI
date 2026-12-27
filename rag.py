@@ -60,12 +60,17 @@ def get_vectorstore():
 
 @lru_cache(maxsize=1)
 def get_llm():
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError("GROQ_API_KEY is missing")
+
     return ChatGroq(
         model="openai/gpt-oss-120b",
+        groq_api_key=api_key,
         temperature=0,
         max_tokens=2048
     )
-
 
 def ingest_pdf(path, doc_id, filename, on_progress=None):
     """Load, split, embed and store one PDF. Returns (page_count, chunk_count)."""
