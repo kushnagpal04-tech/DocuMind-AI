@@ -9,6 +9,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_ollama import ChatOllama
+from langchain_groq import ChatGroq
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
@@ -56,9 +57,14 @@ def get_vectorstore():
     )
 
 
+
 @lru_cache(maxsize=1)
 def get_llm():
-    return ChatOllama(model="llama3.2:3b", temperature=0)
+    return ChatGroq(
+        model="openai/gpt-oss-120b",
+        temperature=0,
+        max_tokens=2048
+    )
 
 
 def ingest_pdf(path, doc_id, filename, on_progress=None):

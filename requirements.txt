@@ -10,6 +10,7 @@ langchain-mistralai
 langchain-openai
 langchain-chroma
 langchain-ollama
+langchain-groq
 openai
 mistralai
 
