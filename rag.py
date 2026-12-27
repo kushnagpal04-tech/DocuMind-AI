@@ -8,8 +8,8 @@ from langchain_chroma import Chroma
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_ollama import ChatOllama
-from langchain_groq import ChatGroq
+
+
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -56,9 +56,15 @@ def get_vectorstore():
         persist_directory=str(CHROMA_DIR),
         embedding_function=embeddings,
     )
+
 @lru_cache(maxsize=1)
 def get_llm():
     api_key = os.getenv("GOOGLE_API_KEY")
+
+    # Debugging
+    print("Google API key present:", bool(api_key))
+    print("Google API key length:", len(api_key) if api_key else 0)
+    print("Google API key prefix:", api_key[:5] if api_key else "MISSING")
 
     if not api_key:
         raise ValueError("GOOGLE_API_KEY is missing")
@@ -67,7 +73,6 @@ def get_llm():
         model="gemini-4-hydrogen",
         google_api_key=api_key
     )
-
 
 
 
