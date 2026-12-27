@@ -10,6 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_ollama import ChatOllama
 from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
@@ -60,17 +61,19 @@ def get_vectorstore():
 
 @lru_cache(maxsize=1)
 def get_llm():
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = os.getenv("GOOGLE_API_KEY")
 
     if not api_key:
-        raise ValueError("GROQ_API_KEY is missing")
+        raise ValueError("GOOGLE_API_KEY is missing")
 
-    return ChatGroq(
-        model="openai/gpt-oss-120b",
-        groq_api_key=api_key,
+    return ChatGoogleGenerativeAI(
+        model="gemini-3.5-flash",
+        google_api_key=api_key,
         temperature=0,
-        max_tokens=2048
+        max_output_tokens=2048
     )
+
+
 
 def ingest_pdf(path, doc_id, filename, on_progress=None):
     """Load, split, embed and store one PDF. Returns (page_count, chunk_count)."""
