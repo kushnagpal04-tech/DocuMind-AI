@@ -56,9 +56,6 @@ def get_vectorstore():
         persist_directory=str(CHROMA_DIR),
         embedding_function=embeddings,
     )
-
-
-
 @lru_cache(maxsize=1)
 def get_llm():
     api_key = os.getenv("GOOGLE_API_KEY")
@@ -67,11 +64,12 @@ def get_llm():
         raise ValueError("GOOGLE_API_KEY is missing")
 
     return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash",
-        google_api_key=api_key,
-        temperature=0,
-        max_output_tokens=2048
+        model="gemini-4-hydrogen",
+        google_api_key=api_key
     )
+
+
+
 
 
 
